@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+out/
+projects/
+*.blend1
+local-references/
+.env
