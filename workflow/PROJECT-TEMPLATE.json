@@ -1,0 +1,32 @@
+{
+  "title": "",
+  "revision": "v01",
+  "status": "input",
+  "language": "English",
+  "target_seconds": 55,
+  "source_references": [],
+  "story_sources": [],
+  "approved_script": null,
+  "voice_file": null,
+  "word_timing_file": null,
+  "cast_sheets": [],
+  "shot_plan": null,
+  "visual_target_review": null,
+  "motion_proof": null,
+  "whole_story_preflight": null,
+  "approval": {
+    "script_voice": false,
+    "cast": false,
+    "motion_direction": false,
+    "final_render": false,
+    "public_upload": false
+  },
+  "review_findings": [],
+  "asset_provenance": [],
+  "output": {
+    "master_mp4": null,
+    "editable_source": null,
+    "qa_report": null
+  },
+  "resume_command": null
+}
