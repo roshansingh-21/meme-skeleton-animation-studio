@@ -1,0 +1,18 @@
+# Reference and asset sources
+Bring a reference you can lawfully access; analyze it in your private working project. Do not redistribute reference clips or frames without permission. No external creator's original character assets, footage, audio, scripts, or tutorial code are bundled here.
+
+- [Ricks Clips](https://www.youtube.com/channel/UC_VeFWlNnRIg558hAeIpJ4w) — main style inspiration, study actual camera, readable acting and environment.
+- [WinkLore tutorial and free MIT skill](https://github.com/WinkLore/ricksclips-style-shorts) — measured reference look, motion and camera diagnosis, inspect the actual scene at matching size. Our implementation is separate; no creator guides or code copied.
+- [NoCodeHack guide](https://guide.nocodehack.io/guides/animated-shorts-with-claude) — general code animation process, not a dependency of this original Blender starter.
+- [Segment Zero](https://www.instagram.com/segmentzerostories/) — motion and sound inspiration, not a template.
+- [Poly Haven](https://polyhaven.com/license) — CC0 HDRIs, models and PBR textures; [Kenney](https://kenney.nl/assets) and [Quaternius](https://quaternius.com/) for eligible assets, verify exact license and asset version. Record source URL, creator, applicable terms and filename; link rather than copying indiscriminately.
+- [Meme Skeleton Floodgate example](https://youtube.com/shorts/KHccvK96GHg) — studio prior work, **not** the target style or proof of this new starter's output.
+
+Use first-party photos for period props, scenes and flags when factual realism matters. Store source links, not personal account links, narration, unpublished cast or private references in a public repo.
+
+## Included curated resource packs
+These exact three archives were retained from Meme Skeleton's earlier verified CC0 collection, not copied from the tutorial skill. Extract only what your scene actually consumes.
+- [Materials and sky](assets-pack/CC0-Materials-and-Sky.zip): Poly Haven [asphalt](https://polyhaven.com/a/asphalt_track), [brick](https://polyhaven.com/a/brick_wall_001), [concrete](https://polyhaven.com/a/concrete_wall_003), [bark](https://polyhaven.com/a/bark_brown_01), [gravel](https://polyhaven.com/a/rocky_gravel), [sky](https://polyhaven.com/a/kloppenheim_06_puresky), CC0.
+- [Models and foliage](assets-pack/CC0-Models-and-Foliage.zip): Poly Haven [street lamp](https://polyhaven.com/a/street_lamp_01), [boulder](https://polyhaven.com/a/boulder_01), [grass](https://polyhaven.com/a/grass_medium_01), [tree](https://polyhaven.com/a/island_tree_01) (studio simplified GLB derivative, original materials). CC0.
+- [Furniture and props](assets-pack/CC0-Furniture-Props.zip): Kenney Furniture Kit 2.0 and Kay Lousberg Furniture Bits 1.0, CC0. Original attribution/license files inside.
+Mountains and other special assets should be fetched when a real scene requires them, not every install. The included archives are assets, not production instructions. Keep license provenance with imported assets.
