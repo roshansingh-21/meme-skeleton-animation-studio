@@ -1,0 +1,67 @@
+{
+  "name": "Workshop lever",
+  "fps": 30,
+  "duration": 2.0,
+  "story": "A lever turns a small push into a lift.",
+  "beats": [
+    {
+      "start": 0,
+      "end": 15,
+      "action": "A worker already grips a lever; a crate rests on the other end."
+    },
+    {
+      "start": 15,
+      "end": 46,
+      "action": "The worker pushes down; the crate rises with the beam."
+    },
+    {
+      "start": 46,
+      "end": 60,
+      "action": "The raised crate holds; the worker reacts."
+    }
+  ],
+  "camera": [
+    {
+      "frame": 0,
+      "position": [
+        0.55,
+        -8.2,
+        2.38
+      ],
+      "target": [
+        0.3,
+        0,
+        1.03
+      ],
+      "lens": 40
+    },
+    {
+      "frame": 30,
+      "position": [
+        0.3,
+        -8.05,
+        2.25
+      ],
+      "target": [
+        0.3,
+        0,
+        1.08
+      ],
+      "lens": 40
+    },
+    {
+      "frame": 59,
+      "position": [
+        0.05,
+        -7.9,
+        2.2
+      ],
+      "target": [
+        0.3,
+        0,
+        1.12
+      ],
+      "lens": 40
+    }
+  ]
+}
