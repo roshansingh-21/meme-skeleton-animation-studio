@@ -1,4 +1,10 @@
 # Reference and asset sources
+
+## REF-1 through REF-6 — reference study pack
+
+- [Owner-provided Drive ZIP (24.7 MB)](https://drive.google.com/file/d/1Q7v6N_NtwNoNn6qriIjv60pUep4U-APw/view?usp=drivesdk) — optional reference set; Ricks Clips is the credited source of the style inspiration. Use only where you have the rights or authorization to access the contents. The link is provided for study, not a license to redistribute or reuse footage, audio, characters or scripts.
+- For the owner’s own test projects, use the connected Google Drive account or attach the authorized ZIP. Inspect the actual visual frames and motion before starting; compare new renders against the references. If access or playback is unavailable, report it and request accessible references rather than claiming a review.
+
 Bring a reference you can lawfully access; analyze it in your private working project. Do not redistribute reference clips or frames without permission. No external creator's original character assets, footage, audio, scripts, or tutorial code are bundled here.
 
 - [Ricks Clips](https://www.youtube.com/channel/UC_VeFWlNnRIg558hAeIpJ4w) — main style inspiration, study actual camera, readable acting and environment.
