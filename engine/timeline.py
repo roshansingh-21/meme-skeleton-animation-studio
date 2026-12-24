@@ -53,3 +53,27 @@ def two_link(root, target, l1, l2, bend=1):
     elbow=(root[0]+l1*math.cos(a+bend*q),root[1]+l1*math.sin(a+bend*q))
     end=(root[0]+reach*math.cos(a),root[1]+reach*math.sin(a))
     return elbow,end,abs(d-reach)
+
+def action_time(keys, screen_frame, action_end):
+    """Map screen time to independently evaluated action time.
+
+    Each key is (screen_frame, action_frame). Increasing screen keys span
+    the desired playback range. Equal action keys hold; decreasing keys
+    reverse. Keep camera and narration on screen time. Linear segments are
+    continuous, but rate changes may be abrupt; use appropriate intermediate
+    keys for a deliberate ramp. Never silently clamp an invalid request.
+    """
+    if not math.isfinite(action_end) or action_end < 0 or len(keys)<2:
+        raise ValueError("invalid action bounds or key count")
+    if not math.isfinite(screen_frame):
+        raise ValueError("non-finite screen frame")
+    if any(not math.isfinite(s) or not math.isfinite(a) or s<0 or not 0<=a<=action_end for s,a in keys):
+        raise ValueError("action or screen key out of range")
+    if keys[0][0]!=0 or any(a[0]>=b[0] for a,b in zip(keys,keys[1:])):
+        raise ValueError("screen keys must be strictly ordered from zero")
+    if not 0<=screen_frame<=keys[-1][0]:
+        raise ValueError("screen frame out of range")
+    for (s0,a0),(s1,a1) in zip(keys,keys[1:]):
+        if screen_frame<=s1:
+            return mix(a0,a1,(screen_frame-s0)/(s1-s0))
+    return keys[-1][1]

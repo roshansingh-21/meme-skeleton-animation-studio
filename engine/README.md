@@ -2,14 +2,15 @@
 From the repository root, the agent can use:
 ```bash
 python studio.py doctor
-python studio.py demo --out out/lever-sparse --step 15
-python studio.py demo --out out/lever-motion
-python studio.py inspect out/lever-motion/preview.mp4
+python studio.py smoke --out out/lever-sparse --step 15
+python studio.py demo --out out/coffee-motion
+python studio.py inspect out/coffee-motion/preview.mp4
 ```
-The first demo samples four images; the second renders 60 consecutive frames. The source itself is the original workshop example, not a renderer of arbitrary script text. An AI coding agent adapts it by writing a new Blender script and a matching JSON plan. Use `python studio.py render --scene YOUR_SCENE.py --plan YOUR_PLAN.json --out out/your-proof --size 540x960 --samples 12`; after approval switch the output folder and size to 1080x1920 with scene-appropriate samples. Rendering time depends on host and scene. The driver expects scene CLI arguments after `--`: plan path, output path, width, height, frame step, samples. It must output files frame_0000.png (zero-based) and complete state.json with one object per frame. Each frame must include a nonempty checks object of named boolean predicates computed from actual scene geometry (e.g. {"checks":{"left_foot_planted":true,"grip_aligned":true}}); the workshop sample additionally supports explicit grip and crate measurements. Missing or false predicates fail the render. Never manufacture a passing value.
+The smoke command samples four technical images; the demo renders 180 consecutive frames in six seconds. The source includes the original workshop smoke and commuter vignette, not a renderer of arbitrary script text. An AI coding agent adapts it by writing a new Blender script and a matching JSON plan. Use `python studio.py render --scene YOUR_SCENE.py --plan YOUR_PLAN.json --out out/your-proof --size 540x960 --samples 12`; after approval switch the output folder and size to 1080x1920 with scene-appropriate samples. Rendering time depends on host and scene. The driver expects scene CLI arguments after `--`: plan path, output path, width, height, frame step, samples. It must output files frame_0000.png (zero-based) and complete state.json with one object per frame. Each frame must include a nonempty checks object of named boolean predicates computed from actual scene geometry (e.g. {"checks":{"left_foot_planted":true,"grip_aligned":true}}); the workshop sample additionally supports explicit grip and crate measurements. Missing or false predicates fail the render. Never manufacture a passing value.
 - timeline.py: validate contiguous story beats, sample continuous camera keys, solve planar two-segment arms.
 - blender_scene.py: reusable lit surfaces, geometric objects, planar shapes and ink joins, camera and lighting.
-- lever_demo.py: sample authored scene with grounded 2D worker, pivoting beam, crate contact checks and procedural 3D courtyard.
+- coffee_demo.py: authored six-second street vignette (visual motion proof, subject to inspection).
+- lever_demo.py: internal smoke authored scene with grounded 2D worker, pivoting beam, crate contact checks and procedural 3D courtyard.
 - studio.py: deterministic rendering wrapper, optional user voice mux, inspect real decoded file. Narration alignment, captions, music and custom visual checks are scene-specific work prescribed by the workflow; the sample is silent and no universal audio generator is bundled.
 Do not use the demo without modifications as your story. Inspect the actual test frames and adapt camera/character art; source quality is not guaranteed by technical tests alone.
 
@@ -28,4 +29,6 @@ python engine/review.py INPUT.mp4 out/close-review --times 0.0,0.1,0.2,0.3
 ```
 Compare at matched framing and scale. It retains native full frames; the grid is smaller only for scanning. Numeric diagnostics and image extraction do not certify aesthetics or animate the story.
 
-For an interrupted unchanged demo, rerun the same command with `--resume`. The driver verifies the original scene/plan/engine checksums and settings before resuming. The supplied scene skips PNGs with valid dimensions and footer, then strict final decode checks the encoded video; extend your own scene to honor `MS_RESUME` or render a new version. Do not resume into a changed project with stale images.
+For an interrupted unchanged demo, rerun the same command with `--resume`. The driver verifies the original scene/plan/engine checksums and settings before resuming. The supplied scenes skip PNGs with valid dimensions and footer, then strict final decode checks the encoded video; extend your own scene to honor `MS_RESUME` or render a new version. Do not resume into a changed project with stale images.
+
+Optional story-time remapping: `action_time([(0,0),(30,30),(60,30),(90,0)], screen_frame, 30)` in timeline.py holds action from screen frames 30–60 and reverses 60–90. Evaluate actors and props consistently from the mapped time; keep camera, narration and captions on screen time. Use only when story direction requires it. The helper validates time keys and does not automatically animate or render anything.

@@ -111,7 +111,7 @@ for f in range(count):
     if f%step==0:
         frame=out/f"frame_{f:04d}.png"
         valid=False
-        if os.environ.get("MS_RESUME")=="1" and frame.exists():
+        if os.environ.get("MS_RESUME")=="1" and frame.exists() and frame.stat().st_size>=36:
             with frame.open("rb") as file:
                 header=file.read(24);file.seek(-12,2);end=file.read()
             valid=len(header)==24 and header.startswith(b"\x89PNG\r\n\x1a\n") and struct.unpack(">II",header[16:24])==(w,h) and b"IEND" in end
