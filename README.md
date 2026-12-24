@@ -4,6 +4,7 @@
 You don't need to know how to code. Open this folder in an AI coding agent (Codex, Claude Code, or Antigravity) that can access files, use a terminal and run Blender. The agent builds and renders the animation from code, not a paid video generator.
 
 ## Start here
+0. Your agent needs a writable workspace and a terminal with Blender and FFmpeg. A chat-only assistant can plan and produce art but cannot promise a rendered MP4. Ask it to check first, without large attachments or reinstalling tools.
 1. On GitHub, select **Code → Download ZIP**, then unzip. Or ask your coding agent to clone this repository.
 2. Open the folder in your agent. Paste this once:
 
@@ -20,8 +21,8 @@ Prefer your own audio? Attach an MP3/WAV, or an accessible cloud link. Ask for g
 - A runnable, original sample. It is a functional starting point, not a claim of matching professional animation in one try.
 
 ### For the agent / technical users
-Start with [SKILL.md](SKILL.md). The technical entry point is `python studio.py doctor`, then `python studio.py demo`. See [engine guide](engine/README.md). Blender 4.x, Python 3.10+ and FFmpeg/ffprobe available on the rendering host; CPU rendering is supported but may be slow. Agents on restricted cloud workspaces may need a local render host or a file transfer. Never silently claim a render ran if it didn't.
+Start with [SKILL.md](SKILL.md). The technical entry point is `python studio.py doctor`, then `python studio.py demo`. See [engine guide](engine/README.md). Blender 3.4+ (4.x preferred), Python 3.10+ and FFmpeg/ffprobe available on the rendering host; CPU rendering is supported but may be slow. Agents on restricted cloud workspaces may need a local render host or a file transfer. Never silently claim a render ran if it didn't.
 
-Output is **1080×1920, 30 fps, H.264/AAC** by default for final projects. Drafts are intentionally lower resolution. The sample is intentionally short and silent unless audio is supplied.
+Output is **1080×1920, 30 fps, H.264/AAC** by default for final projects. Drafts are intentionally lower resolution. The 2-second smoke and bundled six-second scene are technical diagnostics only, not art references. For a real first-user preview, follow the [client-portable six-second demo brief](examples/DEMO-BRIEF.md): author fresh art, rig, environment and motion, then compare the actual rendered output to authorized references before delivery. Audio is optional for this test.
 
 Inspired by the production approach of [Ricks Clips](https://www.youtube.com/channel/UC_VeFWlNnRIg558hAeIpJ4w); no affiliation. All original stories and designs must be your own. See [reference and asset notes](resources/REFERENCES.md).

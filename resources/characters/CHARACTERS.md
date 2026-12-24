@@ -40,7 +40,7 @@ Create a clear actual image on neutral background, with character ID/name, role,
 4. Animals: anatomy-appropriate front, three-quarter, profile and back; consistent fur/markings, ears, muzzle, shoulder/hip/neck, four legs/paws, tail, collar/leash if used; include key actions and scale against a human or prop. No flat stack of circles.
 5. Version ID (e.g. CIVILIAN-01/v02), reusable components and relevant color/scale measurements. Save sheet, rig, asset path, palette, approved name. User approves actual image; lock it. Reuse returning characters unchanged, new character gets new sheet. Change expression, pose, lighting and viewpoint, not identity.
 
-Show the actual image in chat with a simple Preview / What to check / Approve or changes. **If sheet looks like a generic circle-head diagram, reject and redraw before production.**
+Compare face silhouette, sleeve/shoulder, forearm, hand and full-body proportions directly against matched reference frame IDs. Long sleeves cover the upper arm and end in a clear cuff; fine dark hand/forearm remains attached to the correct wrist, not a loose pale mitten. Preserve fixed segment lengths and purposeful fingers. Repair faults yourself, repeat comparison, then show the actual image in chat with a simple Preview / What to check / Approve or changes. **If sheet looks like a generic circle-head diagram, reject and redraw before production.**
 
 ## 3. Real motion in a 3D world
 

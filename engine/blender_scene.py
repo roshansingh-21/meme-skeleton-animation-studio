@@ -19,6 +19,7 @@ def box(name,loc,dims,mat,bevel=.025):
     bpy.ops.object.transform_apply(location=False,rotation=False,scale=True);o.data.materials.append(mat)
     if bevel:
         b=o.modifiers.new("Edge finish","BEVEL");b.width=bevel;b.segments=2
+        if hasattr(o.data, "use_auto_smooth"): o.data.use_auto_smooth=True
         o.modifiers.new("Weighted normals","WEIGHTED_NORMAL")
     return o
 
@@ -55,5 +56,7 @@ def scene_settings(out,width,height,samples=12):
     s.render.threads_mode="FIXED";s.render.threads=6
     s.render.resolution_x=width;s.render.resolution_y=height;s.render.resolution_percentage=100;s.render.fps=30
     s.render.image_settings.file_format="PNG";s.render.filepath=str(out)
-    s.view_settings.view_transform="AgX";s.world.color=(.32,.38,.48)
+    try: s.view_settings.view_transform="AgX"
+    except (TypeError, ValueError): s.view_settings.view_transform="Filmic"
+    s.world.color=(.32,.38,.48)
     return s
