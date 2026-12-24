@@ -8,14 +8,29 @@ from timeline import load_plan
 def run(args,**kwargs):
     return subprocess.run([str(x) for x in args],check=True,**kwargs)
 
-def doctor():
+def probe_path(path,min_free_mb=64):
+    path=pathlib.Path(path).resolve();path.mkdir(parents=True,exist_ok=True)
+    stat=os.statvfs(path);available=stat.f_bavail*stat.f_frsize
+    if available<min_free_mb*1024**2 or stat.f_favail<128:
+        raise RuntimeError(f"Insufficient free storage/inodes at {path}: {available//1024**2} MiB, {stat.f_favail} inodes")
+    import tempfile
+    with tempfile.NamedTemporaryFile(dir=path) as f:
+        f.write(b"workspace probe");f.flush();os.fsync(f.fileno())
+    return {"path":str(path),"free_mb":available//1024**2,"free_inodes":stat.f_favail}
+
+def doctor(path=ROOT,delivery=None,min_free_mb=64):
     needed=['blender','ffmpeg','ffprobe']
     missing=[n for n in needed if not shutil.which(n)]
-    print('Python:',sys.version.split()[0]);print('Free disk:',round(shutil.disk_usage(ROOT).free/2**30,2),'GiB')
+    print('Python:',sys.version.split()[0]);print(json.dumps(probe_path(path,min_free_mb)))
+    if delivery:print(json.dumps(probe_path(delivery,min_free_mb)))
     for n in needed:
         if n in missing:print(n,': MISSING')
         else:print(run([n,'--version' if n=='blender' else '-version'],capture_output=True,text=True).stdout.splitlines()[0])
     if missing:raise SystemExit('Install missing free tools on rendering host before proceeding: '+', '.join(missing))
+    encoders=run(['ffmpeg','-hide_banner','-encoders'],capture_output=True,text=True).stdout
+    if 'libx264' not in encoders or ' aac ' not in encoders:raise RuntimeError('FFmpeg needs H.264 and AAC encoders')
+    filters=run(['ffmpeg','-hide_banner','-filters'],capture_output=True,text=True).stdout
+    if ' ass ' not in filters:print('Warning: ASS caption filter unavailable; use an alternative or stop before captions.')
 
 def hash_file(path):
     with open(path,'rb') as f:return hashlib.file_digest(f,'sha256').hexdigest() if hasattr(hashlib,'file_digest') else _hash_legacy(f)
@@ -60,7 +75,9 @@ def render(plan,scene,out,width,height,samples,step,voice=None,resume=False):
     plan=pathlib.Path(plan).resolve();scene=pathlib.Path(scene).resolve();out=pathlib.Path(out).resolve()
     if out.exists() and any(out.iterdir()) and not resume:raise SystemExit('Output directory already contains files. Use a new version directory or --resume matching unchanged settings.')
     out.mkdir(parents=True,exist_ok=True);p=load_plan(plan)
-    manifest={'plan_sha':hash_file(plan),'scene_sha':hash_file(scene),'engine_sha':{f.name:hash_file(f) for f in sorted((ROOT/'engine').glob('*.py'))},'width':width,'height':height,'samples':samples,'step':step,'voice_sha':hash_file(voice) if voice else None}
+    count=round(p['fps']*p['duration'])
+    probe_path(out,max(64,math.ceil(len(range(0,count,max(1,step)))*width*height*4/1024**2)))
+    manifest={'blender_version':run(['blender','--version'],capture_output=True,text=True).stdout.splitlines()[0],'plan_sha':hash_file(plan),'scene_sha':hash_file(scene),'engine_sha':{f.name:hash_file(f) for f in sorted((ROOT/'engine').glob('*.py'))},'width':width,'height':height,'samples':samples,'step':step,'voice_sha':hash_file(voice) if voice else None}
     checkpoint=out/'render-manifest.json'
     if resume:
         if not checkpoint.exists() or json.loads(checkpoint.read_text())!=manifest:raise SystemExit('Checkpoint settings/source changed. Select a fresh output folder.')
@@ -91,18 +108,18 @@ def render(plan,scene,out,width,height,samples,step,voice=None,resume=False):
 
 def main():
     a=argparse.ArgumentParser(description=__doc__); sub=a.add_subparsers(dest='cmd',required=True)
-    sub.add_parser('doctor')
+    d=sub.add_parser('doctor');d.add_argument('--path',default=str(ROOT));d.add_argument('--delivery');d.add_argument('--min-free-mb',type=int,default=64)
     i=sub.add_parser('inspect');i.add_argument('video')
-    for name in ['demo','render']:
+    for name in ['smoke','demo','render']:
         r=sub.add_parser(name)
         if name=='render':r.add_argument('--plan',required=True);r.add_argument('--scene',required=True)
-        r.add_argument('--out',default='out/demo' if name=='demo' else 'out/render')
-        r.add_argument('--size',default='270x480' if name=='demo' else '540x960')
+        r.add_argument('--out',default='out/'+name)
+        r.add_argument('--size',default='270x480' if name=='smoke' else '540x960')
         r.add_argument('--samples',type=int,default=6);r.add_argument('--step',type=int,default=1);r.add_argument('--voice');r.add_argument('--resume',action='store_true')
     x=a.parse_args()
-    if x.cmd=='doctor':doctor()
+    if x.cmd=='doctor':doctor(x.path,x.delivery,x.min_free_mb)
     elif x.cmd=='inspect':inspect(x.video)
     else:
-        doctor(); w,h=map(int,x.size.split('x'))
-        render(ROOT/'examples/lever.json' if x.cmd=='demo' else x.plan, ROOT/'engine/lever_demo.py' if x.cmd=='demo' else x.scene,x.out,w,h,x.samples,x.step,x.voice,x.resume)
+        doctor(x.out); w,h=map(int,x.size.split('x'))
+        render(ROOT/'examples/lever.json' if x.cmd=='smoke' else ROOT/'examples/coffee.json' if x.cmd=='demo' else x.plan, ROOT/'engine/lever_demo.py' if x.cmd=='smoke' else ROOT/'engine/coffee_demo.py' if x.cmd=='demo' else x.scene,x.out,w,h,x.samples,x.step,x.voice,x.resume)
 if __name__=='__main__':main()
