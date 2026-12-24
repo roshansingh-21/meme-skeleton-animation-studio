@@ -1,7 +1,7 @@
 import sys,unittest,math,tempfile,json
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'engine'))
-from timeline import load_plan,sample_camera,ease,two_link
+from timeline import load_plan,sample_camera,ease,two_link,action_time
 from audio import make_ass,load_words
 class TestWorkflow(unittest.TestCase):
  def test_camera(self):
@@ -26,4 +26,28 @@ class TestWorkflow(unittest.TestCase):
    f=Path(d)/'words.json';f.write_text(json.dumps([{'word':'Hello','start':0,'end':.5}]))
    out=Path(d)/'test.ass';make_ass(load_words(f,2),out)
    self.assertIn('0:00:00.50',out.read_text())
+ def test_action_time(self):
+  keys=[(0,0),(30,30),(60,30),(90,0),(120,60)]
+  self.assertEqual(action_time(keys,45,60),30)
+  self.assertEqual(action_time(keys,75,60),15)
+  self.assertEqual(action_time(keys,120,60),60)
+  self.assertEqual(action_time(keys,60,60),30)
+  self.assertAlmostEqual(action_time(keys,60-.001,60),action_time(keys,60+.001,60),places=2)
+  for bad,frame,bounds in [([(0,0),(0,1)],0,4),(keys,121,60),(keys,1,29),(keys,float('nan'),60)]:
+   with self.assertRaises(ValueError):action_time(bad,frame,bounds)
+ def test_demo_plan(self):
+  p=load_plan(ROOT/'examples/coffee.json')
+  self.assertEqual(p['duration']*p['fps'],180)
+ def test_workspace_probe(self):
+  sys.path.insert(0,str(ROOT))
+  from studio import probe_path
+  with tempfile.TemporaryDirectory() as d:
+   self.assertGreater(probe_path(d,min_free_mb=0)['free_mb'],0)
+   self.assertEqual(list(Path(d).iterdir()),[])
+ def test_pinned_assets(self):
+  from assets import PACKS,digest
+  for name,want in PACKS.items():
+   p=ROOT/'resources/assets-pack'/name
+   if p.exists():self.assertEqual(digest(p),want)
+   self.assertEqual(len(want),64)
 if __name__=='__main__':unittest.main()
