@@ -28,5 +28,23 @@
     "editable_source": null,
     "qa_report": null
   },
-  "resume_command": null
+  "resume_command": null,
+  "format": {
+    "aspect_ratio": null,
+    "width": null,
+    "height": null,
+    "fps": 30,
+    "distribution_derivative": null
+  },
+  "caption_mode": null,
+  "story_lane": null,
+  "continuity_bible": null,
+  "episode_boundary_frames": [],
+  "audio_stems": {
+    "voice": null,
+    "music": null,
+    "effects": null,
+    "ambience": null
+  },
+  "edit_decision_list": null
 }
