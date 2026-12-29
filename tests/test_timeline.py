@@ -2,7 +2,7 @@ import sys,unittest,math,tempfile,json
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'engine'))
 from timeline import load_plan,sample_camera,ease,two_link,action_time
-from audio import make_ass,load_words
+from audio import make_ass,load_words,make_srt,caption_geometry
 class TestWorkflow(unittest.TestCase):
  def test_camera(self):
   p=load_plan(ROOT/'examples/lever.json')
@@ -26,6 +26,24 @@ class TestWorkflow(unittest.TestCase):
    f=Path(d)/'words.json';f.write_text(json.dumps([{'word':'Hello','start':0,'end':.5}]))
    out=Path(d)/'test.ass';make_ass(load_words(f,2),out)
    self.assertIn('0:00:00.50',out.read_text())
+ def test_native_formats(self):
+  sys.path.insert(0,str(ROOT))
+  from studio import validate_dimensions
+  self.assertEqual(validate_dimensions(1080,1920),'9:16')
+  self.assertEqual(validate_dimensions(1920,1080),'16:9')
+  self.assertEqual(validate_dimensions(480,270),'16:9')
+  for bad in [(1080,1080),(1080,1919),(160,90),(1919,1080)]:
+   with self.assertRaises(ValueError):validate_dimensions(*bad)
+ def test_caption_format_and_sidecar(self):
+  words=[{'word':'Hello','start':0,'end':.5},{'word':'World','start':.5,'end':1}]
+  with tempfile.TemporaryDirectory() as d:
+   p=Path(d)/'test.ass';make_ass(words,p,1920,1080)
+   s=p.read_text();self.assertIn('PlayResX: 1920',s);self.assertIn('PlayResY: 1080',s)
+   self.assertEqual(s.count('Style: Default'),1)
+   self.assertEqual(caption_geometry(1920,1080)[-1],108)
+   self.assertEqual(caption_geometry(1080,1920)[-1],320)
+   srt=Path(d)/'test.srt';make_srt(words,srt)
+   self.assertIn('00:00:00,000 --> 00:00:00,500',srt.read_text())
  def test_action_time(self):
   keys=[(0,0),(30,30),(60,30),(90,0),(120,60)]
   self.assertEqual(action_time(keys,45,60),30)
