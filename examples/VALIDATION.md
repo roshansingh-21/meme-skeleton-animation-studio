@@ -16,4 +16,4 @@ python studio.py demo --out out/coffee-motion --size 360x640 --samples 8
 python studio.py inspect out/coffee-motion/preview.mp4
 ```
 
-Higher resolution alone will not correct art or animation. First isolate and improve the difficult action range using reference stills, materials and a corrected rig, then render the verified full-duration test. Use native 1080×1920 for an approved production master. If the host cannot finish a render, preserve source, manifest and complete frames; resume only with identical settings and hashes. Never call incomplete footage a finished video.
+Higher resolution alone will not correct art or animation. First isolate and improve the difficult action range using reference stills, materials and a corrected rig, then render the verified full-duration test. Use native 1080×1920 portrait or 1920×1080 landscape according to the user for an approved production master. If the host cannot finish a render, preserve source, manifest and complete frames; resume only with identical settings and hashes. Never call incomplete footage a finished video.

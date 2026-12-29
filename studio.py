@@ -40,6 +40,14 @@ def _hash_legacy(f):
     for b in iter(lambda:f.read(1024*1024),b''):h.update(b)
     return h.hexdigest()
 
+def validate_dimensions(width,height):
+    """Keep the chosen native 9:16 or 16:9 format, compatible with yuv420p."""
+    if min(width,height)<180 or width%2 or height%2:
+        raise ValueError('Use even dimensions with a short edge of at least 180 pixels')
+    if width*16==height*9:return '9:16'
+    if width*9==height*16:return '16:9'
+    raise ValueError('Choose native 9:16 portrait or 16:9 landscape dimensions')
+
 def inspect(path):
     path=pathlib.Path(path).resolve()
     j=json.loads(run(['ffprobe','-v','error','-show_streams','-show_format','-of','json',path],capture_output=True,text=True).stdout)
@@ -47,8 +55,9 @@ def inspect(path):
     audio=next((s for s in j['streams'] if s['codec_type']=='audio'),None)
     run(['ffmpeg','-v','error','-xerror','-i',path,'-f','null','-'])
     # Independent decoded pixel diagnostics; flag only, never certify visual quality.
-    raw=run(['ffmpeg','-v','error','-i',path,'-vf','fps=15,scale=96:170:flags=area,format=gray','-f','rawvideo','-'],capture_output=True).stdout
-    size=96*170;n=len(raw)//size
+    sw,sh=(170,96) if v['width']>=v['height'] else (96,170)
+    raw=run(['ffmpeg','-v','error','-i',path,'-vf',f'fps=15,scale={sw}:{sh}:flags=area:force_original_aspect_ratio=decrease,pad={sw}:{sh}:(ow-iw)/2:(oh-ih)/2,format=gray','-f','rawvideo','-'],capture_output=True).stdout
+    size=sw*sh;n=len(raw)//size
     diffs=[];dark=[]
     for i in range(n):
         b=raw[i*size:(i+1)*size]
@@ -72,6 +81,7 @@ def validate_contacts(state):
     return faults
 
 def render(plan,scene,out,width,height,samples,step,voice=None,resume=False):
+    validate_dimensions(width,height)
     plan=pathlib.Path(plan).resolve();scene=pathlib.Path(scene).resolve();out=pathlib.Path(out).resolve()
     if out.exists() and any(out.iterdir()) and not resume:raise SystemExit('Output directory already contains files. Use a new version directory or --resume matching unchanged settings.')
     out.mkdir(parents=True,exist_ok=True);p=load_plan(plan)
@@ -84,7 +94,6 @@ def render(plan,scene,out,width,height,samples,step,voice=None,resume=False):
         if (out/'preview.mp4').exists():raise SystemExit('Completed preview already exists; inspect it instead of overwriting.')
     else: checkpoint.write_text(json.dumps(manifest,indent=2))
     count=round(p['fps']*p['duration'])
-    if width*16!=height*9 or width<180:raise SystemExit('Use vertical 9:16 dimensions')
     if step<1 or samples<1:raise SystemExit('Invalid sample or step count')
     run(['blender','-b','--factory-startup','-t','6','-P',scene,'--',plan,out,width,height,step,samples],env=dict(os.environ,MS_RESUME='1' if resume else '0'))
     state=json.loads((out/'state.json').read_text())
@@ -102,7 +111,7 @@ def render(plan,scene,out,width,height,samples,step,voice=None,resume=False):
         voice=pathlib.Path(voice).resolve();cmd+=['-i',voice,'-map','0:v:0','-map','1:a:0','-af','apad','-t',str(p['duration']),'-c:a','aac','-b:a','192k']
     cmd+=['-c:v','libx264','-crf','18','-pix_fmt','yuv420p','-movflags','+faststart',mp4]
     run(cmd);meta=inspect(mp4)
-    if int(meta['frames'])!=count or meta['fps']!='30/1':raise RuntimeError('Incorrect output frame count or FPS')
+    if int(meta['frames'])!=count or meta['fps']!='30/1' or (meta['width'],meta['height'])!=(width,height):raise RuntimeError('Incorrect native dimensions, output frame count or FPS')
     (out/'qa.json').write_text(json.dumps(meta,indent=2))
     print('Playable proof:',mp4)
 
@@ -114,7 +123,7 @@ def main():
         r=sub.add_parser(name)
         if name=='render':r.add_argument('--plan',required=True);r.add_argument('--scene',required=True)
         r.add_argument('--out',default='out/'+name)
-        r.add_argument('--size',default='270x480' if name=='smoke' else '540x960')
+        r.add_argument('--size',required=name=='render',default='270x480' if name=='smoke' else '540x960' if name=='demo' else None,help='Native WIDTHxHEIGHT (portrait 9:16 or landscape 16:9)')
         r.add_argument('--samples',type=int,default=6);r.add_argument('--step',type=int,default=1);r.add_argument('--voice');r.add_argument('--resume',action='store_true')
     x=a.parse_args()
     if x.cmd=='doctor':doctor(x.path,x.delivery,x.min_free_mb)
