@@ -8,9 +8,10 @@ You don't need to know how to code. Open this folder in an AI coding agent (Code
 1. On GitHub, select **Code → Download ZIP**, then unzip. Or ask your coding agent to clone this repository.
 2. Open the folder in your agent. Paste this once:
 
-> Read AGENTS.md and SKILL.md in this folder. Help me make an original animated Short, step by step. Start with my topic or reference. Ask whether I want a vertical Short or a horizontal film, and which language. Explain everything in simple English, manage the technical work yourself, and show me real playable MP4 previews for approval.
+> Read AGENTS.md and SKILL.md in this folder. Start the guided studio setup for my video. Ask me one simple question at a time, suggest the best option and let me choose. Use any topic, script, references or voiceover I already gave you. Manage the technical work yourself and show real playable previews before the final render.
 
-3. Answer its questions. Optionally attach a reference clip you can use, or provide an accessible link. You can also start from the established studio style. Pick a topic, approve the voice and character sheet, then review the motion test and final video. You can also provide an existing story or voice recording.
+3. Pick your audience, language, format, topic, approximate length, and voice/caption preferences. You will see simple choices with a ⭐ recommended option. Reply with a number, your own choice, **next** to accept the recommendation, or **back** to change a decision. Already have a script or recording? The studio skips questions you've answered.
+4. Review the brief, then approve the script, character designs and playable motion preview before the final video. You can attach authorized reference clips or start from the established studio style.
 
 Prefer your own audio? Attach an MP3/WAV, or an accessible cloud link. Ask for generated narration if your agent supports a free, authorized method. No paid service is required by the starter. Choose English, Hindi or another supported language, and whether you want captions burned in, separate subtitles, or clean visuals.
 
